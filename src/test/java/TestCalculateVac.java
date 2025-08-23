@@ -6,7 +6,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 public class TestCalculateVac {
 
-    CalculateVac calcVac = new CalculateVac();
+
 
     @ParameterizedTest
     @CsvSource({
@@ -15,6 +15,8 @@ public class TestCalculateVac {
     })
     public void testWithCsvParam( int exp, int salary, int expenses, int threshold ){
 
+
+        CalculateVac calcVac = new CalculateVac();
         int act = calcVac.calculate( salary, expenses, threshold );
 
         Assertions.assertEquals( exp, act );
@@ -24,6 +26,7 @@ public class TestCalculateVac {
     @CsvFileSource( files = "src/test/java/resources/params.csv")
     public void testWithFileCsvParam( int exp, int salary, int expenses, int threshold ){
 
+        CalculateVac calcVac = new CalculateVac();
         int act = calcVac.calculate( salary, expenses, threshold );
 
         Assertions.assertEquals( exp, act );

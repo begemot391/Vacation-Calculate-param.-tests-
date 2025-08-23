@@ -6,20 +6,19 @@ public class CalculateVac {
 
         int countVacationMonths=0;
         int stash = 0;
-        int currentMonth;
 
-        for ( currentMonth = 1; currentMonth <= 12; currentMonth++ ) {
+        for ( int i = 0; i < 12; i++ ) {
 
-            int currentMoney;
-            currentMoney = salary - expenses;
 
             if ( stash >= threshold ) {
                 stash = ( stash - expenses ) / 3;
                 countVacationMonths++;
-                continue;
-            }
-            stash += currentMoney;
+            } else {
+                stash += salary;
+                stash -= expenses;
 
+            }
+            
         }
 
         return countVacationMonths;
